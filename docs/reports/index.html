@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090a12">
+<meta name="color-scheme" content="dark">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://pypi.org; img-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Read a report – RetrySift documentation</title>
+<meta name="description" content="Identify repeated tool errors, follow the evidence for a retry loop, and distinguish a recovered operation from a failed task.">
+<meta name="author" content="Farid Ahmad Khan">
+<link rel="canonical" href="https://retrysift.faridahmad.com/docs/reports/">
+<script type="application/ld+json">{"@context": "https://schema.org", "name": "Read a report – RetrySift documentation", "description": "Identify repeated tool errors, follow the evidence for a retry loop, and distinguish a recovered operation from a failed task.", "url": "https://retrysift.faridahmad.com/docs/reports/", "inLanguage": "en", "author": {"@type": "Person", "name": "Farid Ahmad Khan", "url": "https://faridahmad.com/"}, "@type": "TechArticle", "isPartOf": {"@type": "WebSite", "name": "RetrySift", "url": "https://retrysift.faridahmad.com/"}}</script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RetrySift">
+<meta property="og:title" content="Read a report – RetrySift documentation">
+<meta property="og:description" content="Identify repeated tool errors, follow the evidence for a retry loop, and distinguish a recovered operation from a failed task.">
+<meta property="og:url" content="https://retrysift.faridahmad.com/docs/reports/">
+<meta property="og:image" content="https://retrysift.faridahmad.com/assets/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RetrySift, a local CLI for debugging AI agent retries. A pixel robot sits by a campfire.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preload" href="../../assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css">
+<noscript><link rel="stylesheet" href="../../assets/no-js.css"></noscript>
+<script defer src="../../assets/site.js"></script>
+</head>
+<body data-root="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap bar">
+    <a href="../../" class="brand" aria-label="RetrySift home"><img width="36" height="36" src="../../assets/mark.svg" alt="">RetrySift</a>
+    <nav class="links" aria-label="Main" id="navigation"><a href="../../">Overview</a><a href="../../docs/" aria-current="page">Documentation</a><a href="../../#demo">Demo</a><a href="../../releases/">Releases</a></nav>
+    <div class="tools">
+      <button class="search-trigger" data-search aria-label="Search docs" aria-keyshortcuts="Control+K Meta+K /"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" class="icon i-search"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span>Search docs</span><kbd aria-hidden="true">/</kbd></button>
+      <a class="github" href="https://github.com/faridahmadkan/retrysift" aria-label="RetrySift on GitHub"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" class="icon i-github"><path fill="currentColor" stroke="none" d="M12 .8a11.5 11.5 0 0 0-3.63 22.41c.58.1.79-.25.79-.56v-2.23c-3.22.7-3.9-1.36-3.9-1.36-.52-1.34-1.28-1.7-1.28-1.7-1.04-.72.08-.7.08-.7 1.16.09 1.78 1.2 1.78 1.2 1.02 1.77 2.7 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.56-.3-5.25-1.3-5.25-5.72 0-1.27.45-2.3 1.19-3.11-.12-.3-.51-1.47.11-3.07 0 0 .97-.3 3.17 1.19A10.97 10.97 0 0 1 12 6.17c.98 0 1.95.13 2.87.4 2.2-1.5 3.16-1.2 3.16-1.2.64 1.6.24 2.78.12 3.07.74.81 1.19 1.84 1.19 3.11 0 4.44-2.69 5.41-5.27 5.71.43.37.8 1.07.8 2.15v3.24c0 .31.2.67.79.56A11.5 11.5 0 0 0 12 .8Z"/></svg><span>GitHub</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" class="icon i-external"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      <button class="menu" aria-expanded="false" aria-controls="navigation" aria-label="Menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" class="icon i-menu"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" class="icon i-cross"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main"><div class="wrap docs">
+    <nav aria-label="Documentation" class="side"><h2>Guides</h2><a href="../../docs/">Get started</a><a href="../../docs/mcp/">Connect an MCP server</a><a href="../../docs/reports/" aria-current="page">Read a report</a><a href="../../docs/compare/">Compare prompts</a><h2>Reference</h2><a href="../../docs/cli/">CLI reference</a><a href="../../docs/privacy/">Privacy and security</a><a href="../../docs/semantic/">Semantic grouping</a><a href="../../docs/troubleshooting/">Troubleshooting</a></nav>
+    <details class="mobile-index"><summary><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" class="icon i-book"><path d="M12 6q-3-3-10-1v14q6-2 10 1 4-3 10-1V5q-7-2-10 1v14"/></svg> Documentation <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" class="icon i-down"><path d="m6 9 6 6 6-6"/></svg></summary><nav><h2>Guides</h2><a href="../../docs/">Get started</a><a href="../../docs/mcp/">Connect an MCP server</a><a href="../../docs/reports/" aria-current="page">Read a report</a><a href="../../docs/compare/">Compare prompts</a><h2>Reference</h2><a href="../../docs/cli/">CLI reference</a><a href="../../docs/privacy/">Privacy and security</a><a href="../../docs/semantic/">Semantic grouping</a><a href="../../docs/troubleshooting/">Troubleshooting</a></nav></details>
+    <article class="prose"><div class="section-label">Documentation <span>·</span> v0.1.1</div>
+    <h1>Read a report</h1><p class="intro">Identify repeated tool errors, follow the evidence for a retry loop, and distinguish a recovered operation from a failed task.</p><h2 id="scope">Choose what to count</h2>
+<p>A connection is one proxied server process. A run is a task you or your harness explicitly opened. A run can contain several connections. The report separates runs from standalone connections so a long-lived process never becomes a task by accident.</p>
+<div class="code"><pre><code>retrysift list --last 20
+retrysift list --failed-only
+retrysift list --with-errors
+retrysift mine --last 200 --min-runs 2</code></pre><button class="copy" aria-label="Copy to clipboard" title="Copy to clipboard"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" class="icon i-copy"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2"/></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" class="icon i-check"><path d="m4 12 5 5L20 6"/></svg></button></div>
+<p><code>--failed-only</code> shows declared task failures. <code>--with-errors</code> shows observed tool or protocol errors. A successful task can still appear in the second list.</p>
+<h2 id="patterns">Read a failure pattern</h2>
+<p>Each affected run counts once per pattern even if the same operation failed many times. RetrySift ranks unresolved counts first, then affected counts. The default minimum is two distinct units. Fewer than five affected units is low support.</p>
+<ul><li><strong>Recovered.</strong> Every failure episode for that pattern had a later matching success. RetrySift matches the same tool and arguments within the same connection, with non-overlapping attempts.</li>
+<li><strong>Unresolved.</strong> A complete capture shows a failed episode without a matching success. An agent might still have finished the task another way.</li>
+<li><strong>Unknown.</strong> Missing evidence, cancellations or ambiguous ordering prevent a reliable decision. These cases stay outside the recovery fraction.</li></ul>
+<h2 id="loops">Investigate a retry loop</h2>
+<p>Three consecutive failed attempts of the same operation flag a possible loop. A later success can still recover that episode. Inspect the supporting call numbers and check the order of events before changing your prompt.</p>
+<div class="code"><pre><code>retrysift demo --show B12
+retrysift demo --show B02</code></pre><button class="copy" aria-label="Copy to clipboard" title="Copy to clipboard"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" class="icon i-copy"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2"/></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" class="icon i-check"><path d="m4 12 5 5L20 6"/></svg></button></div>
+<p>B12 shows a recovered write in a failed task. In B02 an edit precedes a successful test retry. That sequence gives you a hypothesis to test, such as checking a module path before editing the import.</p>
+<h2 id="json">Export a JSON report</h2>
+<div class="code"><pre><code>retrysift demo --json &gt; demo.json
+retrysift mine --json &gt; patterns.json</code></pre><button class="copy" aria-label="Copy to clipboard" title="Copy to clipboard"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" class="icon i-copy"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2"/></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" class="icon i-check"><path d="m4 12 5 5L20 6"/></svg></button></div>
+<p>The reports include <code>schema_version</code> and <code>view</code>. The current schema is version 1. Diagnostics go to stderr. Protect exported reports like the underlying database. For field definitions and coverage limits, see the <a href="https://github.com/faridahmadkan/retrysift/blob/v0.1.1/docs/method.md">counting method</a>.</p>
+
+    <div class="pager"><a href="../../docs/mcp/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" class="icon i-back"><path d="M20 12H4m7-7-7 7 7 7"/></svg> Connect an MCP server</a><a href="../../docs/compare/">Compare prompts <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" class="icon i-arrow"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></article>
+    <nav class="toc" aria-label="On this page"><h2>On this page</h2><a href="#scope">Choose what to count</a><a href="#patterns">Read a failure pattern</a><a href="#loops">Investigate a retry loop</a><a href="#json">Export a JSON report</a></nav></div></main>
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><a href="../../" class="brand" aria-label="RetrySift home"><img width="36" height="36" src="../../assets/mark.svg" alt="">RetrySift</a><p>A local CLI for debugging AI agent<br>retries on MCP stdio servers.</p></div>
+      <div><h2>Learn</h2>
+        <a href="../../docs/">Get started</a><a href="../../docs/mcp/">Connect an MCP server</a><a href="../../docs/cli/">CLI reference</a><a href="../../#demo">Interactive demo</a>
+      </div>
+      <div><h2>Project</h2>
+        <a href="../../releases/">Downloads</a><a href="https://github.com/faridahmadkan/retrysift">GitHub <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" class="icon i-external"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://pypi.org/project/retrysift/">PyPI <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" class="icon i-external"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://github.com/faridahmadkan/retrysift/blob/main/CONTRIBUTING.md">Contributing <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" class="icon i-external"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      </div>
+      <div><h2>Support</h2>
+        <a href="../../#faq">FAQ</a><a href="../../docs/troubleshooting/">Troubleshooting</a><a href="../../docs/privacy/">Privacy &amp; security</a><a href="https://github.com/faridahmadkan/retrysift/issues">Report an issue <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" class="icon i-external"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      </div>
+    </div>
+    <div class="credits"><span>© 2026 <a href="https://faridahmad.com/">Farid Ahmad Khan</a></span><span>RetrySift CLI · <a href="https://github.com/faridahmadkan/retrysift/blob/main/LICENSE">Apache License 2.0</a></span></div>
+  </div>
+</footer>
+<dialog class="search-modal" aria-labelledby="search-heading">
+  <h2 class="sr-only" id="search-heading">Search RetrySift documentation</h2>
+  <div class="search-bar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" class="icon i-search"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input type="search" aria-label="Search documentation" autocomplete="off" placeholder="Search the docs…" maxlength="100"><button aria-label="Close search" data-close><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" class="icon i-cross"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>
+  <div class="search-hits" aria-label="Search results" role="navigation"></div>
+  <div class="shortcut"><span>↑ ↓ Navigate</span><span>↵ Open</span><span>Esc Close</span></div>
+</dialog>
+<div role="status" class="toast" aria-live="polite"></div>
+</body></html>

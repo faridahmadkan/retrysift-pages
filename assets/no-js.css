@@ -1,0 +1,11 @@
+:is(.menu,.search-trigger,.copy,.demo-options,.platforms){display:none}
+:is(#windows,.output[hidden]){display:block!important}
+.explorer{display:block}
+#windows::before{content:"Windows PowerShell"}
+#posix::before{content:"macOS / Linux"}
+@media(max-width:800px){
+  .top{position:static}
+  .bar{flex-wrap:wrap;height:auto;padding-block:10px}
+  .links{display:flex;flex:1 0 100%;order:2;position:static;justify-content:space-between;padding:0;gap:4px;border:0;box-shadow:none;background:none}
+  .links a{padding:6px 0;font-size:13px}
+}
