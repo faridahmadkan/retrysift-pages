@@ -176,22 +176,32 @@ document.addEventListener('keydown', e => {
 async function refreshDownloads() {
   const initial = one('[data-version]')?.textContent.slice(1);
   if (!initial) return;
-  const response = await fetch('https://pypi.org/pypi/retrysift/json', {
-    credentials:'omit', referrerPolicy:'no-referrer', signal:AbortSignal.timeout(5000)
-  });
-  if (!response.ok) return;
-  const {info, urls} = await response.json();
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 8000);
+  let metadata;
+  try {
+    const response = await fetch('https://pypi.org/pypi/retrysift/json', {
+      cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer',
+      signal: controller.signal
+    });
+    if (!response.ok) return false;
+    metadata = await response.json();
+  } finally {
+    clearTimeout(timeout);
+  }
+  const {info, urls} = metadata;
   const version = info.version;
-  if (info.name.toLowerCase() !== 'retrysift' || info.yanked ||
+  if (info.name.toLowerCase() !== 'retrysift' || info.yanked !== false || typeof version !== 'string' ||
       !/^\d{1,6}\.\d{1,6}\.\d{1,6}$/.test(version) ||
       version.localeCompare(initial, 'en', {numeric:true}) < 0) return;
   const packages = {};
   for (const [kind, suffix] of [['wheel','-py3-none-any.whl'], ['source','.tar.gz']]) {
     const filename = 'retrysift-' + version + suffix;
-    const file = urls.find(f => f.filename === filename && !f.yanked);
-    if (!file || !/^[a-f0-9]{64}$/.test(file.digests.sha256) || !(file.size > 0)) return;
+    const file = urls.find(f => f.filename === filename && f.yanked === false);
+    if (!file || !/^[a-f0-9]{64}$/.test(file.digests.sha256) || !Number.isSafeInteger(file.size) || file.size <= 0) return;
     const url = new URL(file.url);
     if (url.origin !== 'https://files.pythonhosted.org' || url.username || url.password ||
+        url.search || url.hash ||
         !url.pathname.startsWith('/packages/') || !url.pathname.endsWith('/'+filename)) return;
     packages[kind] = file;
   }
@@ -205,5 +215,35 @@ async function refreshDownloads() {
   all('[data-requirement]').forEach(el => { el.textContent = info.requires_python || 'See PyPI'; });
   const status = one('[data-release-status]');
   if (status) status.textContent = 'Latest stable release on PyPI';
+  return true;
 }
-refreshDownloads().catch(() => { /* The verified static links remain usable. */ });
+
+// Recheck an open page without polling in background tabs. If PyPI is still
+// uploading a release, keep both verified links and retry with backoff.
+if (one('[data-version]')) {
+  const interval = 5 * 60 * 1000;
+  let nextCheck = 0;
+  let retry = 15000;
+  let timer;
+  let busy = false;
+  async function checkRelease() {
+    clearTimeout(timer);
+    if (document.hidden || busy) return;
+    if (Date.now() >= nextCheck) {
+      busy = true;
+      const ok = await refreshDownloads().catch(() => false);
+      busy = false;
+      nextCheck = Date.now() + (ok ? interval : retry);
+      retry = ok ? 15000 : Math.min(retry * 2, interval);
+    }
+    if (!document.hidden) timer = setTimeout(checkRelease, Math.max(0, nextCheck - Date.now()));
+  }
+  function resume() {
+    nextCheck = 0;
+    checkRelease();
+  }
+  document.addEventListener('visibilitychange', checkRelease);
+  window.addEventListener('online', resume);
+  window.addEventListener('pageshow', event => { if (event.persisted) resume(); });
+  checkRelease();
+}
