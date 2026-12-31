@@ -32,7 +32,7 @@ jobs:
           mkdir _site
           cp -R assets docs releases *.html *.xml robots.txt CNAME .nojekyll _site/
           python3 .github/refresh.py
-      - uses: actions/upload-pages-artifact@v4
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         if: github.ref == 'refs/heads/main' && steps.refresh.outputs.ready == 'true'
         with:
           path: _site
@@ -51,4 +51,4 @@ jobs:
     steps:
       - name: Deploy the verified site
         id: publish
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
