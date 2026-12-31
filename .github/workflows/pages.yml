@@ -1,11 +1,12 @@
 name: Publish verified downloads
 
 on:
-  push:
-    branches: ['**']
   workflow_dispatch:
-  schedule:
-    - cron: '37 */6 * * *'
+    inputs:
+      version:
+        description: 'Stable PyPI version to display (X.Y.Z, without v)'
+        type: string
+        required: true
 
 permissions:
   contents: read
@@ -16,6 +17,7 @@ concurrency:
 
 jobs:
   build:
+    if: github.ref == 'refs/heads/main' && github.actor == github.repository_owner
     runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:
@@ -24,10 +26,12 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Exercise the download controls with simulated releases
+      - name: Check that the site serves static downloads without background updates
         run: node --test .github/test_downloads.cjs
       - name: Verify PyPI files and render static links
         id: refresh
+        env:
+          RELEASE_VERSION: ${{ inputs.version }}
         run: |
           mkdir _site
           cp -R assets docs releases *.html *.xml robots.txt CNAME .nojekyll _site/
