@@ -8,8 +8,7 @@ import re
 from pathlib import Path
 from urllib.request import Request, urlopen
 
-SITE = 'https://retrysift.faridahmad.com/'
-PYPI = 'https://pypi.org/pypi/retrysift/json'
+PYPI = 'https://pypi.org/pypi/retrysift/{version}/json'
 OUT = Path('_site')
 VERSION = r'[0-9]{1,6}\.[0-9]{1,6}\.[0-9]{1,6}'
 SUFFIX = {'wheel': '-py3-none-any.whl', 'source': '.tar.gz'}
@@ -72,25 +71,27 @@ def render(text, version, files, requirement):
 
 
 def build():
-    data = json.loads(fetch(PYPI))
+    version = os.environ['RELEASE_VERSION'].strip()
+    version_key(version)
+    data = json.loads(fetch(PYPI.format(version=version)))
+    if data['info']['version'] != version:
+        raise ValueError('PyPI returned a different version')
     files = packages(data)
-    version = data['info']['version']
     requirement = data['info']['requires_python'] or 'See PyPI'
     current = page_version((OUT / 'index.html').read_text())
     if version_key(version) < version_key(current):
         raise ValueError('PyPI is older than the committed fallback')
-    if os.getenv('GITHUB_EVENT_NAME') == 'schedule':
-        live = page_version(fetch(SITE).decode())
-        if version_key(version) <= version_key(live):
-            print(f'Already serving v{live}. No deployment needed.')
-            return
     for f in files.values():
         raw = fetch(f['url'])
         if len(raw) != f['size'] or hashlib.sha256(raw).hexdigest() != f['digests']['sha256']:
             raise ValueError('Download verification failed: ' + f['filename'])
         print('Verified', f['filename'], f['digests']['sha256'])
+    script_id = hashlib.sha256((OUT / 'assets/site.js').read_bytes()).hexdigest()[:12]
     for path in [*OUT.rglob('*.html'), OUT / 'assets/search.json']:
-        path.write_text(render(path.read_text(), version, files, requirement))
+        text = render(path.read_text(), version, files, requirement)
+        if path.suffix == '.html':
+            text = text.replace('assets/site.js"', f'assets/site.js?v={script_id}"')
+        path.write_text(text)
     home = (OUT / 'index.html').read_text()
     downloads = (OUT / 'releases/index.html').read_text()
     if page_version(home) != version or files['wheel']['url'] not in home or f'data-version>v{version}<' not in home:
